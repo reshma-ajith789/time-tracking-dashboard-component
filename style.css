@@ -1,0 +1,395 @@
+*,*::before,*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,body {
+    height: 100%;
+}
+
+:root {
+    /* Font Family */
+    --font-family-Rubik: "Rubik", sans-serif;
+
+    /* Colors */
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+    --color-pink-400: #FF5E7D;
+    --color-orange-300: #FF8B64;
+    --color-yellow-300: #F1C75B;
+    --color-green-400: #4BCF82;
+    --color-grey-200: #D8D8D8;
+    --color-navy-200: #BBC0FF;
+    --color-navy-800: #33397A;
+    --color-navy-900: #1C204B;
+    --color-navy-950: #0E1323;
+    --color-blue-300: #55C2E6;
+    --color-purple-500: #7078C9;
+    --color-purple-600: #5747EA;
+    --color-purple-700: #7335D2;
+
+    /* Font sizes */
+    --font-size-text-preset-1: 56px;
+    --font-size-text-preset-2: 40px;
+    --font-size-text-preset-3: 32px;
+    --font-size-text-preset-4: 24px;
+    --font-size-text-preset-5: 18px;
+    --font-size-text-preset-6: 15px;
+    --font-size-text-preset-7: 14px;
+
+    /* Font weights */
+    --font-weight-rubik-light: 300;
+    --font-weight-rubik-regular: 400;
+    --font-weight-rubik-medium: 500;
+
+    /* Line heights */
+    --line-height-text-preset-1: 66px;
+    --line-height-text-preset-2: 47px;
+    --line-height-text-preset-3: 38px;
+    --line-height-text-preset-4: 28px;
+    --line-height-text-preset-5: 21px;
+    --line-height-text-preset-6: 18px;
+    --line-height-text-preset-7: 16px;
+    
+    /* Spacing */
+    --spacing-0: 0px;
+    --spacing-100: 8px;
+    --spacing-200: 16px;
+    --spacing-300: 24px;
+    --spacing-400: 32px;
+    --spacing-500: 40px;
+}
+
+body {
+    font-family: var(--font-family-Rubik);
+    background-color: var(--color-navy-950);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile-and-timeline-overview-card {
+    grid-area: profiletimeline;
+    background-color: var(--color-navy-900);
+    border-radius: 15px;
+}
+
+.work-card {
+    grid-area: work;
+    background-color: var(--color-orange-300);
+}
+
+.play-card {
+    grid-area: play;
+    background-color: var(--color-blue-300);
+}
+
+.study-card {
+    grid-area: study;
+    background-color: var(--color-pink-400);
+}
+
+.exercise-card {
+    grid-area: exercise;
+    background-color: var(--color-green-400);
+}
+
+.social-card {
+    grid-area: social;
+    background-color: var(--color-purple-700);
+}
+
+.self-care-card {
+    grid-area: selfcare;
+    background-color: var(--color-yellow-300);
+}
+
+main {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-areas: "profiletimeline work play study"
+                         "profiletimeline exercise social selfcare";
+    gap: var(--spacing-400);
+    width: 100%;
+    max-width: 1116px;
+}
+
+.profile-image {
+    width: 78px;
+    height: 78px;
+    border: 3px solid var(--color-white);
+    border-radius: 50%;
+}
+
+.profile-text {
+    color: var(--color-navy-200);
+    font-size: var(--font-size-text-preset-6);
+    font-weight: var(--font-weight-rubik-regular);
+    line-height: var(--line-height-text-preset-6);
+    letter-spacing: 0;
+}
+
+h1.profile-name {
+    color: var(--color-white);
+    font-size: var(--font-size-text-preset-2);
+    font-weight: var(--font-weight-rubik-light);
+    line-height: var(--line-height-text-preset-2);
+    letter-spacing: 0;
+}
+
+nav > ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+}
+
+nav > ul > li {
+    color: var(--color-purple-500);
+    font-size: var(--font-size-text-preset-5);
+    font-weight: var(--font-weight-rubik-regular);
+    line-height: var(--line-height-text-preset-5);
+    letter-spacing: 0;
+    cursor: pointer;
+}
+
+.active {
+    color: var(--color-white);
+}
+
+.profile-section {
+    background-color: var(--color-purple-600);
+    padding: var(--spacing-400) var(--spacing-400) 92px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-500);
+    border-radius: 15px;
+}
+
+.timeline-overview-section {
+    padding: 28px var(--spacing-400) var(--spacing-400);
+}
+
+.card {
+    border-radius: 15px;
+    max-height: 200px;
+    max-width: 255px;
+    cursor: pointer;
+}
+
+.card section:hover{
+    background-color: var(--color-navy-800);
+}
+
+.card header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card > section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-300);
+    background-color: var(--color-navy-900);
+    padding: var(--spacing-400);
+    border-radius: 15px;
+    z-index: 10;
+    position: relative;
+}
+
+.card header > h2 {
+    color: var(--color-white);
+    font-size: var(--font-size-text-preset-5);
+    font-weight: var(--font-weight-rubik-medium);
+    line-height: var(--line-height-text-preset-5);
+    letter-spacing: 0;
+}
+
+.card > section > div > p:first-child {
+    color: var(--color-white);
+    font-size: var(--font-size-text-preset-1);
+    font-weight: var(--font-weight-rubik-light);
+    line-height: var(--line-height-text-preset-1);
+    letter-spacing: 0;
+}
+
+.card > section > div > p:last-child {
+    color: var(--color-navy-200);
+    font-size: var(--font-size-text-preset-6);
+    font-weight: var(--font-weight-rubik-regular);
+    line-height: var(--line-height-text-preset-6);
+    letter-spacing: 0;
+}
+
+.card > section > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-100);
+}
+
+.card > img {
+    display: block;
+    margin-left: auto;
+    margin-right: 16px;
+}
+
+.card-top {
+    background-repeat: no-repeat;
+    height: 45px;
+}
+
+.work-card-top {
+    background-image: url('images/icon-work.svg');
+    background-position: right 16px top -11px;
+}
+
+.play-card-top {
+    background-image: url('images/icon-play.svg');
+    background-position: right 16px top -5px;
+}
+
+.study-card-top {
+    background-image: url('images/icon-study.svg');
+    background-position: right 16px top -7px;
+}
+
+.exercise-card-top {
+    background-image: url('images/icon-exercise.svg');
+    background-position: right 16px top -1px;
+}
+
+.social-card-top {
+    background-image: url('images/icon-social.svg');
+    background-position: right 16px top -15px;
+}
+
+.self-care-card-top {
+    background-image: url('images/icon-self-care.svg');
+    background-position: right 16px top -12px;
+}
+
+/* Tablet and below */
+@media (max-width: 1023px) {
+    body {
+        align-items: flex-start;
+    }
+
+    main {
+        grid-template-columns: repeat(3,1fr);
+        grid-template-areas: "profiletimeline profiletimeline profiletimeline"
+                            "work play study"
+                            "exercise social selfcare";
+        gap: var(--spacing-300);
+        max-width: 612px;
+        padding: 80px 0;
+    }
+
+    nav > ul {
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--spacing-100)
+    }
+
+    nav > ul > li {
+        min-width: 109px;
+        text-align: center;
+    }
+
+    .profile-section {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--spacing-300);
+        padding: var(--spacing-400);
+    }
+
+    .card {
+        max-height: 213px;
+        max-width: 188px;
+    }
+
+    h1.profile-name {
+        font-size: var(--font-size-text-preset-4);
+        line-height: var(--line-height-text-preset-4);
+    }
+
+    .card > section {
+        padding: var(--spacing-300);
+        gap: var(--spacing-200);
+    }
+
+    .card-top {
+        background-size: 35%;
+        height: 38px;
+    }
+
+    .timeline-overview-section {
+        padding: var(--spacing-300);
+    }
+
+    .profile-image {
+        width: 64px;
+        height: 64px;
+    }
+
+    .card > section > div > p:first-child {
+        font-size: var(--font-size-text-preset-2);
+        line-height: var(--line-height-text-preset-2);
+    }
+
+    .card > section > div > p:last-child {
+        font-size: var(--font-size-text-preset-7);
+        line-height: var(--line-height-text-preset-7);
+    }
+}
+
+/* Mobile and below */
+@media (max-width: 767px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-areas: "profiletimeline"
+                             "work"
+                             "play"
+                             "study"
+                             "exercise" 
+                             "social" 
+                             "selfcare";
+        gap: var(--spacing-300);
+        max-width: 327px;
+        padding: 80px 0;
+    }
+
+    .profile-and-timeline-overview-card {
+        max-width: 327px;
+    }
+
+    .card {
+        max-height: 160px;
+        max-width: 327px;
+    }
+
+    .card > section > div {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .card > section {
+        gap: var(--spacing-100);
+    }
+
+    .card > section > div > p:first-child {
+        font-size: var(--font-size-text-preset-3);
+        line-height: var(--line-height-text-preset-3);
+    }
+
+    .card-top {
+        height: 38px;
+        background-size: unset;
+    }
+
+    nav > ul {
+        gap: var(--spacing-0);
+    }
+}
